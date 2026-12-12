@@ -1,0 +1,35 @@
+[package]
+name = "spotitui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "A fast, keyboard-first terminal user interface (TUI) Spotify client"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/raula09/SpotiTUI"
+
+[features]
+default = []
+# `dep:librespot` will be wired here when implementing the native playback backend,
+# keeping Web-API-only builds free of `librespot` and keeping `--all-features`
+# buildable offline and without system audio dependencies.
+native-playback = []
+
+[dependencies]
+anyhow = "1"
+crossterm = { version = "0.28", features = ["event-stream"] }
+directories = "6"
+futures-util = "0.3"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+ratatui = "0.29"
+rspotify = { version = "0.16", default-features = false, features = ["client-reqwest", "reqwest-rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "signal", "fs"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-width = "0.2"
+
+[dev-dependencies]
+insta = "1"
+wiremock = "0.6"
